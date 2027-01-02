@@ -1,0 +1,11 @@
+metode,k,silhouette,stabilitas_ari,klaster_terkecil
+K-Prototypes,2,0.338,1.0,0.164
+K-Prototypes,3,0.113,0.995,0.112
+K-Prototypes,4,0.106,1.0,0.087
+K-Prototypes,5,0.082,1.0,0.078
+K-Prototypes,6,0.062,1.0,0.074
+K-Medoids (Gower),2,0.266,0.296,0.331
+K-Medoids (Gower),3,0.299,0.965,0.099
+K-Medoids (Gower),4,0.291,0.978,0.084
+K-Medoids (Gower),5,0.29,0.841,0.086
+K-Medoids (Gower),6,0.286,0.769,0.019
