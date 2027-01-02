@@ -69,55 +69,62 @@ def terapkan_gaya():
         """
         <style>
         .block-container {
-            padding-top: 1.6rem;
+            padding-top: 1.5rem;
             padding-bottom: 2.5rem;
-            max-width: 1200px;
+            max-width: 1220px;
         }
         .cc-hero {
-            background: linear-gradient(135deg, #881337 0%, #D62839 60%, #F43F5E 100%);
+            background: linear-gradient(135deg, #881337 0%, #D62839 55%, #FB7185 100%);
             color: #FFFFFF;
-            padding: 1.6rem 2rem;
-            border-radius: 16px;
+            padding: 1.75rem 2.1rem;
+            border-radius: 18px;
             margin-bottom: 1.25rem;
-            box-shadow: 0 10px 25px -10px rgba(214, 40, 57, 0.45);
+            box-shadow: 0 12px 28px -12px rgba(214, 40, 57, 0.5);
         }
         .cc-hero h1 {
             margin: 0 0 0.35rem 0;
-            font-size: 2rem;
-            font-weight: 700;
+            font-size: 2.05rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
             color: #FFFFFF;
         }
         .cc-hero p {
             margin: 0;
             font-size: 1rem;
-            color: rgba(255, 255, 255, 0.92);
+            color: rgba(255, 255, 255, 0.94);
         }
         .cc-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 1.25rem 1.35rem;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            border-radius: 16px;
+            padding: 1.3rem 1.4rem;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
             height: 100%;
+        }
+        .cc-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
         }
         .cc-card h3 {
             margin-top: 0;
             margin-bottom: 0.45rem;
             font-size: 1.15rem;
+            font-weight: 700;
             color: #0F172A;
         }
         .cc-card p {
             color: #475569;
             font-size: 0.94rem;
-            line-height: 1.5;
+            line-height: 1.55;
             margin-bottom: 0.75rem;
         }
         .cc-badge {
             display: inline-block;
-            padding: 0.2rem 0.65rem;
+            padding: 0.22rem 0.7rem;
             border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
             background: #FFE4E6;
             color: #BE123C;
             margin-bottom: 0.55rem;
@@ -125,6 +132,10 @@ def terapkan_gaya():
         .cc-badge-blue {
             background: #E0F2FE;
             color: #0369A1;
+        }
+        .cc-badge-amber {
+            background: #FEF3C7;
+            color: #B45309;
         }
         .cc-result-box {
             border-radius: 14px;
@@ -144,13 +155,31 @@ def terapkan_gaya():
         div[data-testid="stMetric"] {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 0.9rem 1.05rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+        div[data-baseweb="tab-list"] {
+            gap: 0.35rem;
+            background: #F1F5F9;
+            padding: 0.35rem;
             border-radius: 12px;
-            padding: 0.85rem 1rem;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
         }
         button[data-baseweb="tab"] {
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+            border-radius: 9px;
+            padding: 0.45rem 0.95rem;
+            color: #475569;
+        }
+        button[data-baseweb="tab"][aria-selected="true"] {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+        }
+        .stButton > button, .stFormSubmitButton > button {
+            border-radius: 10px;
+            font-weight: 600;
         }
         </style>
         """,
@@ -161,7 +190,7 @@ def terapkan_gaya():
 def sidebar_info():
     with st.sidebar:
         st.markdown("### CardioCheck")
-        st.caption("Skrining awal & pemetaan profil risiko penyakit jantung berbasis data survei BRFSS 2020.")
+        st.caption("Skrining awal & pemetaan profil risiko penyakit jantung berbasis survei BRFSS 2020.")
         st.divider()
         st.info("Bukan alat diagnosis medis. Konsultasikan hasil dengan tenaga kesehatan.")
 
@@ -171,7 +200,7 @@ def plotly_tema(fig, tinggi: int | None = None):
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=16, r=16, t=42, b=16),
+        margin=dict(l=16, r=16, t=44, b=16),
         font=dict(family="sans-serif", color="#0F172A"),
     )
     if tinggi:
